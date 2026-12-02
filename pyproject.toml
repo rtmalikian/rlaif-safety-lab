@@ -1,0 +1,27 @@
+[build-system]
+requires = ["setuptools>=61"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "rlaif-safety-lab"
+version = "0.1.0"
+description = "A data-and-evaluation lab that turns red-team results into post-training assets: DPO preference pairs, a validated rubric reward scorer, and a constitutional critique-and-revise loop. Small scale, honest scope — it builds and evaluates the data/scoring layer, it does not train a frontier model."
+readme = "README.md"
+requires-python = ">=3.10"
+license = { text = "MIT" }
+authors = [{ name = "Raphael Malikian", email = "rtmalikian@gmail.com" }]
+keywords = ["llm", "rlhf", "rlaif", "dpo", "constitutional-ai", "reward-model", "ai-safety", "red-teaming", "post-training"]
+dependencies = []
+
+[project.optional-dependencies]
+test = ["pytest>=7"]
+
+[project.scripts]
+rlaif-lab = "rlaif_safety_lab.cli:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.pytest.ini_options]
+pythonpath = ["src"]
+testpaths = ["tests"]
